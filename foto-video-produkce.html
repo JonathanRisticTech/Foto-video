@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foto & Video Produkce — Světová Špička 2025</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Mono:wght@300;400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#080808;color:#ddd8cc;font-family:'DM Mono',monospace;min-height:100vh;padding:40px 28px}
+.hero{margin-bottom:48px;border-bottom:1px solid #1a1a1a;padding-bottom:32px}
+.eyebrow{font-size:9px;letter-spacing:5px;text-transform:uppercase;color:#555;margin-bottom:12px}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,6vw,64px);font-weight:300;color:#fff;line-height:1;letter-spacing:-1px;margin-bottom:6px}
+h1 span{color:#c8a96e;font-style:italic}
+.tagline{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#444;margin-top:8px}
+nav{display:flex;gap:2px;flex-wrap:wrap;margin-bottom:36px;border-bottom:1px solid #181818}
+.nav-btn{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:11px 20px;background:transparent;border:none;color:#3a3a3a;cursor:pointer;transition:all .2s;border-bottom:2px solid transparent;margin-bottom:-1px}
+.nav-btn:hover{color:#888}
+.nav-btn.active{color:#c8a96e;border-bottom-color:#c8a96e}
+.section{display:none}
+.section.active{display:block}
+.section-intro{font-size:10px;color:#444;letter-spacing:1px;margin-bottom:24px;line-height:1.8;max-width:700px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
+@media(max-width:700px){.grid-2{grid-template-columns:1fr}}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:20px}
+@media(max-width:900px){.grid-3{grid-template-columns:1fr 1fr}}
+@media(max-width:550px){.grid-3{grid-template-columns:1fr}}
+.card{background:#0e0e0e;border:1px solid #1c1c1c;border-radius:1px;overflow:hidden}
+.card-header{padding:13px 16px;font-size:9px;letter-spacing:3px;text-transform:uppercase;border-bottom:1px solid #1c1c1c;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hdr-ff{color:#6ab0f5;background:rgba(106,176,245,.07)}
+.hdr-mf{color:#c084fc;background:rgba(192,132,252,.07)}
+.hdr-vid{color:#c8a96e;background:rgba(200,169,110,.07)}
+.hdr-brand{color:#e8e0d0;background:rgba(232,224,208,.05)}
+.hdr-cine{color:#f87171;background:rgba(248,113,113,.07)}
+.dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.d-ff{background:#6ab0f5}.d-mf{background:#c084fc}.d-vid{background:#c8a96e}.d-brand{background:#e8e0d0}.d-cine{background:#f87171}
+.items{padding:10px 0}
+.item{padding:9px 16px;border-bottom:1px solid #141414;transition:background .15s}
+.item:last-child{border-bottom:none}
+.item:hover{background:#131313}
+.item-name{font-size:12px;font-weight:500;color:#e0d8cc;margin-bottom:2px;line-height:1.4}
+.item-sub{font-size:10px;color:#484848;display:flex;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+.item-note{font-size:10px;color:#777;font-style:italic;line-height:1.5}
+.item-focal{font-size:10px;color:#c8a96e;margin-top:5px;letter-spacing:.3px;line-height:1.6}
+.badge{display:inline-block;font-size:7px;letter-spacing:1px;text-transform:uppercase;padding:2px 5px;border-radius:1px;margin-left:5px;vertical-align:middle;font-weight:500}
+.b-gold{background:rgba(200,169,110,.15);color:#c8a96e;border:1px solid rgba(200,169,110,.3)}
+.b-blue{background:rgba(106,176,245,.12);color:#6ab0f5;border:1px solid rgba(106,176,245,.28)}
+.b-green{background:rgba(74,222,128,.1);color:#4ade80;border:1px solid rgba(74,222,128,.22)}
+.b-red{background:rgba(248,113,113,.1);color:#f87171;border:1px solid rgba(248,113,113,.22)}
+.price{color:#383838;font-size:10px}
+.block-full{background:#0e0e0e;border:1px solid #1c1c1c;border-radius:1px;overflow:hidden;margin-bottom:16px}
+.slabel{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#383838;margin:24px 0 10px}
+.note-box{background:#0a0a0a;border-left:2px solid #c8a96e;padding:13px 17px;margin-top:20px;font-size:11px;color:#555;line-height:1.8}
+.brand-intro{font-size:11px;color:#555;line-height:1.7;padding:12px 16px;border-bottom:1px solid #141414;font-style:italic}
+.separator{height:1px;background:linear-gradient(to right,transparent,#1e1e1e,transparent);margin:20px 0}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">Světová Špička · 2025</div>
+  <h1>Foto & <span>Video</span><br>Produkce</h1>
+  <div class="tagline">Těla · Objektivy · Kamery · Cine Optika</div>
+</div>
+
+<nav>
+  <button class="nav-btn active" onclick="show('tela',this)">📷 Foto Těla</button>
+  <button class="nav-btn" onclick="show('kamery',this)">🎬 Video Kamery</button>
+  <button class="nav-btn" onclick="show('portret',this)">Portrét</button>
+  <button class="nav-btn" onclick="show('krajina',this)">Krajina</button>
+  <button class="nav-btn" onclick="show('makro',this)">Makro</button>
+  <button class="nav-btn" onclick="show('reportaz',this)">Reportáž</button>
+  <button class="nav-btn" onclick="show('sport',this)">Sport / Příroda</button>
+  <button class="nav-btn" onclick="show('video',this)">Video / Cine Optika</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════ FOTO TĚLA -->
+<div id="tela" class="section active">
+<p class="section-intro">Absolutní světová špička v každé kategorii. Full frame mirrorless, středoformát a legendární rangefindery.</p>
+
+<div class="slabel">Full Frame Mirrorless</div>
+<div class="grid-3">
+
+<div class="card">
+  <div class="card-header hdr-brand"><span class="dot d-brand"></span>Sony</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">Sony A1 II <span class="badge b-gold">TOP 2025</span></div>
+      <div class="item-sub"><span>50MP BSI CMOS</span><span class="price">~115 000 Kč</span></div>
+      <div class="item-note">30fps RAW, 8K30, nejrychlejší AF na světě — 759 fázových bodů. Král hybridního snímání.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Sony A9 III <span class="badge b-blue">SPORT</span></div>
+      <div class="item-sub"><span>24.6MP Global Shutter</span><span class="price">~100 000 Kč</span></div>
+      <div class="item-note">První FF s globální závěrkou — nulový rolling shutter, 120fps, AF na celém snímači.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Sony A7R V <span class="badge b-blue">DETAIL</span></div>
+      <div class="item-sub"><span>61MP BSI CMOS</span><span class="price">~85 000 Kč</span></div>
+      <div class="item-note">61 megapixelů s nejlepším IBIS na trhu — 8 stop kompenzace. Krajina, architektura, studio.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header hdr-brand"><span class="dot d-brand"></span>Canon</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">Canon EOS R5 Mark II <span class="badge b-gold">TOP</span></div>
+      <div class="item-sub"><span>45MP BSI CMOS</span><span class="price">~98 000 Kč</span></div>
+      <div class="item-note">45MP + 8K RAW 60fps interně, Neural Network AF, 30fps burst. Nejlepší hybridní tělo Canonu.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Canon EOS R1 <span class="badge b-blue">SPORT</span></div>
+      <div class="item-sub"><span>24MP Dual Pixel CMOS HT</span><span class="price">~155 000 Kč</span></div>
+      <div class="item-note">Flagship pro sport — 40fps, Deep Learning AF, weather-sealed do extrémů. Nástupce 1DX III.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Canon EOS R3</div>
+      <div class="item-sub"><span>24MP BSI CMOS</span><span class="price">~115 000 Kč</span></div>
+      <div class="item-note">Eye Control AF (řízení pohledem), 30fps, 6K RAW. Inovace bez precedentu.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header hdr-brand"><span class="dot d-brand"></span>Nikon</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">Nikon Z9 <span class="badge b-gold">TOP</span></div>
+      <div class="item-sub"><span>45.7MP Stacked CMOS</span><span class="price">~110 000 Kč</span></div>
+      <div class="item-note">Bez mechanické závěrky, 120fps, 8K60 video, Deep Learning AF. Definoval novou éru.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Nikon Z8 <span class="badge b-blue">VALUE PRO</span></div>
+      <div class="item-sub"><span>45.7MP Stacked CMOS</span><span class="price">~80 000 Kč</span></div>
+      <div class="item-note">Stejný sensor jako Z9, kompaktnější tělo. Nejlepší poměr výkon/cena ve třídě.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Nikon Z7 III</div>
+      <div class="item-sub"><span>60MP BSI CMOS</span><span class="price">~75 000 Kč</span></div>
+      <div class="item-note">60 megapixelů, krajina a studio. Nový stacked design pro rychlejší readout.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="slabel">Středoformát</div>
+<div class="grid-3">
+
+<div class="card">
+  <div class="card-header hdr-mf"><span class="dot d-mf"></span>Hasselblad</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">Hasselblad X2D 100C <span class="badge b-gold">ABSOLUTNÍ ŠPIČKA</span></div>
+      <div class="item-sub"><span>100MP BSI CMOS</span><span class="price">~175 000 Kč</span></div>
+      <div class="item-note">100 megapixelů, 16-bit RAW, integrovaný SSD, IBIS 7 stop. Nejkrásnější podání barev z jakékoliv kamery na světě.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Hasselblad H6D-400C MS</div>
+      <div class="item-sub"><span>400MP multi-shot</span><span class="price">~850 000 Kč</span></div>
+      <div class="item-note">Multi-shot technologie — 400 efektivních megapixelů. Komerční studio, architektura, reprodukce umění.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header hdr-mf"><span class="dot d-mf"></span>Phase One</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">Phase One IQ4 150MP <span class="badge b-gold">PRO STUDIO</span></div>
+      <div class="item-sub"><span>150MP BSI CMOS</span><span class="price">~700 000 Kč</span></div>
+      <div class="item-note">150 megapixelů, 16-bit, dynamický rozsah 15 EV. Absolutní maximum pro komerční fotografii.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Phase One XT Camera System</div>
+      <div class="item-sub"><span>150MP / 100MP</span><span class="price">~500 000 Kč</span></div>
+      <div class="item-note">Kompaktní terénní MF systém s technickými kamerami. Krajina na nejvyšší úrovni.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header hdr-mf"><span class="dot d-mf"></span>Fujifilm GFX</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">Fujifilm GFX 100S II <span class="badge b-gold">BEST VALUE MF</span></div>
+      <div class="item-sub"><span>102MP BSI CMOS</span><span class="price">~110 000 Kč</span></div>
+      <div class="item-note">100MP s IBIS 8 stop, kompaktní pro MF, nejdostupnější profesionální středoformát.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Fujifilm GFX 100 II</div>
+      <div class="item-sub"><span>102MP Stacked CMOS</span><span class="price">~190 000 Kč</span></div>
+      <div class="item-note">Stacked sensor — 8fps, 8K video, první střeformát s rychlým readout. Hybridní MF.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="slabel">Rangefinder & Speciální</div>
+<div class="grid-2">
+
+<div class="card">
+  <div class="card-header hdr-brand"><span class="dot d-brand"></span>Leica</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">Leica M11 <span class="badge b-gold">IKONA</span></div>
+      <div class="item-sub"><span>60MP BSI CMOS, M-mount</span><span class="price">~250 000 Kč</span></div>
+      <div class="item-note">60MP rangefinder, Triple Resolution (60/36/18MP), tělo z masivního hliníku. Filozofie nad technikou.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Leica M11 Monochrom</div>
+      <div class="item-sub"><span>60MP B&W sensor, M-mount</span><span class="price">~290 000 Kč</span></div>
+      <div class="item-note">Čistě černobílý sensor bez Bayerovy matice — nejvyšší rozlišení a čistota pro B&W fotografii.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Leica SL3 <span class="badge b-blue">MIRRORLESS</span></div>
+      <div class="item-sub"><span>60MP BSI CMOS, L-mount</span><span class="price">~220 000 Kč</span></div>
+      <div class="item-note">60MP, 8K video, profesionální EVF, L-mount ekosystém. Spojení Leica kvality s moderní technologií.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Leica Q3</div>
+      <div class="item-sub"><span>60MP + Summilux 28mm f/1.7</span><span class="price">~185 000 Kč</span></div>
+      <div class="item-note">Neoddělitelná kombinace — nejlepší kompaktní kamera na světě pro street a travel.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header hdr-brand"><span class="dot d-brand"></span>Ostatní špičky</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">Sigma fp L <span class="badge b-green">UNIKÁT</span></div>
+      <div class="item-sub"><span>61MP, L-mount</span><span class="price">~55 000 Kč</span></div>
+      <div class="item-note">Nejmenší FF systémová kamera na světě. 61MP, RAW video, extrémně modulární.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Pentax 645Z</div>
+      <div class="item-sub"><span>51MP CMOS MF, 645-mount</span><span class="price">~85 000 Kč</span></div>
+      <div class="item-note">DSLR středoformát s weather sealingem — krajina a příroda v extrémních podmínkách.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Ricoh GR IIIx HDF</div>
+      <div class="item-sub"><span>24MP APS-C, 40mm f/2.8</span><span class="price">~28 000 Kč</span></div>
+      <div class="item-note">Nejlepší kapesní kamera pro street fotografii. HDF edice s vestavěným soft filtrem.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ KAMERY -->
+<div id="kamery" class="section">
+<p class="section-intro">Od Hollywood blockbusterů po indie produkce — absolutní světová špička profesionálních video kamer.</p>
+
+<div class="slabel">Cinema Kamery — Hollywood & High-End</div>
+<div class="grid-2">
+
+<div class="card">
+  <div class="card-header hdr-cine"><span class="dot d-cine"></span>ARRI</div>
+  <div class="brand-intro">Průmyslový standard pro kinematografii. 95 % nominací na Oscara za kameru. Vyrobeno v Mnichově.</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">ARRI ALEXA 35 <span class="badge b-gold">HOLLYWOOD #1</span></div>
+      <div class="item-sub"><span>4K CMOS, Super 35, PL mount</span><span class="price">~3 500 000 Kč</span></div>
+      <div class="item-note">Nejlepší dynamický rozsah v historii kina — 17 EV. Nativní ISO 800, skvělý šum. Dune Part II, Alien: Romulus, Gladiator II.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">ARRI ALEXA LF <span class="badge b-gold">LARGE FORMAT</span></div>
+      <div class="item-sub"><span>4.5K CMOS, Large Format, LPL mount</span><span class="price">~2 800 000 Kč</span></div>
+      <div class="item-note">Large Format sensor — hlubší, filmovější bokeh než Super 35. Top volba pro reklamu a drama.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">ARRI ALEXA Mini LF <span class="badge b-blue">VERSATILE</span></div>
+      <div class="item-sub"><span>4.5K CMOS, Large Format, LPL/PL</span><span class="price">~1 800 000 Kč</span></div>
+      <div class="item-note">Kompaktní LF verze. Drony, gimbaly, extrémní situace. Stále ARRI look v menším těle.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header hdr-cine"><span class="dot d-cine"></span>RED</div>
+  <div class="brand-intro">Průkopník high-resolution digitálního kina. Komprimovaný RAW workflow — REDCODE.</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">RED V-RAPTOR XL 8K VV <span class="badge b-gold">RESOLUTION KING</span></div>
+      <div class="item-sub"><span>8K Vista Vision, LPL mount</span><span class="price">~2 200 000 Kč</span></div>
+      <div class="item-note">Vista Vision (větší než FF) — 8K, 120fps. Největší sensor v RED rodině. Nejvyšší rozlišení v cinema světě.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">RED KOMODO-X 6K <span class="badge b-blue">INDIE FLAGSHIP</span></div>
+      <div class="item-sub"><span>6K Super 35, Canon RF mount</span><span class="price">~350 000 Kč</span></div>
+      <div class="item-note">Global shutter, kompaktní tělo, Canon RF mount — dostupný vstup do RED ekosystému.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">RED MONSTRO 8K VV</div>
+      <div class="item-sub"><span>8K Vista Vision, PL/EF/DSMC2</span><span class="price">~900 000 Kč</span></div>
+      <div class="item-note">Předchůdce — stále používaný pro komerci a high-end music video pro dynamický rozsah.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="grid-2">
+
+<div class="card">
+  <div class="card-header hdr-cine"><span class="dot d-cine"></span>Sony Cinema</div>
+  <div class="brand-intro">VENICE linie — standard pro televizní drama a komerční produkce celosvětově.</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">Sony VENICE 2 8K <span class="badge b-gold">TOP</span></div>
+      <div class="item-sub"><span>8.6K Full Frame, PL / E mount</span><span class="price">~1 200 000 Kč</span></div>
+      <div class="item-note">8.6K FF sensor, dual base ISO 800/3200, anamorfický nativně 4:3. Skvělý pro low-light drama.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Sony FX9 <span class="badge b-blue">DOC / BROADCAST</span></div>
+      <div class="item-sub"><span>6K Full Frame, E mount</span><span class="price">~180 000 Kč</span></div>
+      <div class="item-note">Dokumenty, zpravodajství, komerce. FF sensor, dual ISO, výborný AF pro run-and-gun.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Sony FX6</div>
+      <div class="item-sub"><span>4K Full Frame, E mount</span><span class="price">~95 000 Kč</span></div>
+      <div class="item-note">Kompaktní cinema FF kamera, IBIS, 4K 120fps. Nejoblíbenější pro komerci a event video.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header hdr-cine"><span class="dot d-cine"></span>Blackmagic Design</div>
+  <div class="brand-intro">Demokratizace kina. RAW workflow za zlomek ceny konkurence. Indie standard.</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">Blackmagic URSA Cine 12K <span class="badge b-gold">VALUE KING</span></div>
+      <div class="item-sub"><span>12K Super 35, PL / EF / LPL</span><span class="price">~220 000 Kč</span></div>
+      <div class="item-note">12K Blackmagic RAW, 16 EV dynamický rozsah, dual base ISO. Nejlepší poměr cena/výkon v cinema světě.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Blackmagic Pocket Cinema 6K Pro <span class="badge b-green">INDIE</span></div>
+      <div class="item-sub"><span>6K Super 35, EF mount</span><span class="price">~55 000 Kč</span></div>
+      <div class="item-note">Kompaktní, BRAW nativně, ND filtry vestavěné. Nejoblíbenější indie kamera.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Blackmagic Cinema Camera 6K</div>
+      <div class="item-sub"><span>6K Full Frame, L mount / EF</span><span class="price">~40 000 Kč</span></div>
+      <div class="item-note">FF sensor za cenu fotoaparátu. Vstupní bod pro profesionální cinema workflow.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="slabel">Speciální & Dokumentární Kamery</div>
+<div class="grid-3">
+
+<div class="card">
+  <div class="card-header hdr-vid"><span class="dot d-vid"></span>Canon Cinema</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">Canon EOS C70 <span class="badge b-blue">HYBRID</span></div>
+      <div class="item-sub"><span>4K Super 35, RF mount</span><span class="price">~70 000 Kč</span></div>
+      <div class="item-note">Cinema EOS v kompaktním těle, Dual Pixel AF, RF ekosystém. Ideální pro doc a komerci.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Canon EOS C300 Mark III</div>
+      <div class="item-sub"><span>4K Super 35 Cinema RAW, PL/EF</span><span class="price">~250 000 Kč</span></div>
+      <div class="item-note">Cinema RAW Light, 16 EV DR, broadcast standard pro dokumenty a drama.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header hdr-vid"><span class="dot d-vid"></span>Panavision</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">Panavision Millennium DXL2 <span class="badge b-gold">LEGENDA</span></div>
+      <div class="item-sub"><span>8K Large Format, PL mount</span><span class="price">pouze rent</span></div>
+      <div class="item-note">Není na prodej — pouze pronájem. Co se točí na Panavision, se točí na legendě. Spider-Man, Avengers, Avatar.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">Panavision Panaflex System</div>
+      <div class="item-sub"><span>35mm film kamera</span><span class="price">pouze rent</span></div>
+      <div class="item-note">Film je zpět — Nolan, Anderson, Tarantino. Panaflex zůstává synonymem pro filmový look.</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header hdr-vid"><span class="dot d-vid"></span>Speciální systémy</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-name">Phantom VEO 4K <span class="badge b-red">HIGH SPEED</span></div>
+      <div class="item-sub"><span>4K, 1000fps+</span><span class="price">~2 500 000 Kč</span></div>
+      <div class="item-note">Extrémní slow motion — sport, věda, reklama. Standard pro super slow-mo produkce.</div>
+    </div>
+    <div class="item">
+      <div class="item-name">DJI Ronin 4D 8K <span class="badge b-blue">GIMBAL CAM</span></div>
+      <div class="item-sub"><span>8K Full Frame, DL mount</span><span class="price">~180 000 Kč</span></div>
+      <div class="item-note">Kamera + gimbal jako jeden systém. LiDAR focus, 8K RAW. Revolucionizuje pohyblivou kameru.</div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="note-box">ARRI kamera je přítomna v 95 % hollywoodských produkcí. RED preferují pro maximální rozlišení (8K VFX workflow). Sony VENICE pro drama a low-light. Blackmagic pro dostupné cinema RAW. Panavision a film se vrací pro nostalgie a estetiku.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ PORTRÉT -->
+<div id="portret" class="section">
+<div class="grid-2">
+<div class="card">
+  <div class="card-header hdr-ff"><span class="dot d-ff"></span>Full Frame — pevná skla</div>
+  <div class="items">
+    <div class="item"><div class="item-name">Canon RF 85mm f/1.2L USM <span class="badge b-gold">TOP</span></div><div class="item-sub"><span>Canon R</span><span class="price">~75 000 Kč</span></div><div class="item-note">Nejostřejší portréťák na trhu, neuvěřitelné bokeh, 3D plasticita</div></div>
+    <div class="item"><div class="item-name">Sony FE 85mm f/1.4 GM II <span class="badge b-blue">BEST AF</span></div><div class="item-sub"><span>Sony E</span><span class="price">~55 000 Kč</span></div><div class="item-note">Nejlepší AF na trhu, lehčí než GM I, skvělý pro video i foto</div></div>
+    <div class="item"><div class="item-name">Canon RF 50mm f/1.2L USM</div><div class="item-sub"><span>Canon R</span><span class="price">~58 000 Kč</span></div><div class="item-note">Legendární bokeh a creamy rendering, lifestyle i klasický portrét</div></div>
+    <div class="item"><div class="item-name">Sony FE 50mm f/1.2 GM</div><div class="item-sub"><span>Sony E</span><span class="price">~45 000 Kč</span></div><div class="item-note">Universální portrétní/lifestyle, kompaktní pro f/1.2, výborný AF</div></div>
+    <div class="item"><div class="item-name">Sony FE 35mm f/1.4 GM</div><div class="item-sub"><span>Sony E</span><span class="price">~42 000 Kč</span></div><div class="item-note">Environmentální portrét s kontextem prostředí, lehký pro f/1.4</div></div>
+    <div class="item"><div class="item-name">Nikon Z 85mm f/1.2 S</div><div class="item-sub"><span>Nikon Z</span><span class="price">~65 000 Kč</span></div><div class="item-note">Výjimečná plasticita a 3D rendering, špičková ostrost</div></div>
+    <div class="item"><div class="item-name">Sigma 85mm f/1.4 Art <span class="badge b-green">VALUE</span></div><div class="item-sub"><span>Sony E / Canon EF / L</span><span class="price">~22 000 Kč</span></div><div class="item-note">Nejlepší poměr cena/výkon pro 85mm portrét</div></div>
+    <div class="item"><div class="item-name">Sigma 50mm f/1.4 Art <span class="badge b-green">VALUE</span></div><div class="item-sub"><span>Sony E / Canon EF / L</span><span class="price">~18 000 Kč</span></div><div class="item-note">Referenční ostrost, výborný pro lifestyle portréty</div></div>
+    <div class="item"><div class="item-name">Zeiss Otus 85mm f/1.4</div><div class="item-sub"><span>Canon EF / Nikon F</span><span class="price">~85 000 Kč</span></div><div class="item-note">MF legenda, optická čistota časem nezestárne</div></div>
+    <div class="item"><div class="item-name">Leica APO-Summicron-SL 75mm f/2</div><div class="item-sub"><span>L-mount</span><span class="price">~125 000 Kč</span></div><div class="item-note">APO korekce, absolutní barevná přesnost</div></div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header hdr-mf"><span class="dot d-mf"></span>Středoformát — pevná skla</div>
+  <div class="items">
+    <div class="item"><div class="item-name">Fujifilm GF 80mm f/1.7 R WR <span class="badge b-gold">TOP</span></div><div class="item-sub"><span>Fuji GFX</span><span class="price">~85 000 Kč</span></div><div class="item-note">Nejsvětlejší MF portrét, f/1.4 FF ekvivalent, bokeh bez konkurence</div></div>
+    <div class="item"><div class="item-name">Hasselblad XCD 90mm f/2.5 V <span class="badge b-blue">BEST</span></div><div class="item-sub"><span>Hasselblad X</span><span class="price">~95 000 Kč</span></div><div class="item-note">3D rendering kůže absolutní špičky, 71mm ekvivalent</div></div>
+    <div class="item"><div class="item-name">Fujifilm GF 110mm f/2 R LM WR</div><div class="item-sub"><span>Fuji GFX</span><span class="price">~75 000 Kč</span></div><div class="item-note">87mm ekvivalent, klasický portrétní ráz, výborný AF</div></div>
+    <div class="item"><div class="item-name">Fujifilm GF 55mm f/1.7 R WR</div><div class="item-sub"><span>Fuji GFX</span><span class="price">~65 000 Kč</span></div><div class="item-note">44mm ekvivalent, lifestyle portrét, f/1.35 FF ekvivalent</div></div>
+    <div class="item"><div class="item-name">Hasselblad XCD 65mm f/2.8</div><div class="item-sub"><span>Hasselblad X</span><span class="price">~70 000 Kč</span></div><div class="item-note">51mm ekvivalent, universální portrét i dokument</div></div>
+    <div class="item"><div class="item-name">Phase One 110mm f/2.8</div><div class="item-sub"><span>Phase One</span><span class="price">~120 000 Kč</span></div><div class="item-note">Profesionální studijní standard, používán předními portréťáky</div></div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ KRAJINA -->
+<div id="krajina" class="section">
+<div class="grid-2">
+<div class="card">
+  <div class="card-header hdr-ff"><span class="dot d-ff"></span>Full Frame — pevná skla</div>
+  <div class="items">
+    <div class="item"><div class="item-name">Sony FE 14mm f/1.8 GM <span class="badge b-gold">TOP</span></div><div class="item-sub"><span>Sony E</span><span class="price">~38 000 Kč</span></div><div class="item-note">Ultra-wide pevný, astrofotografie, krajina, nejostřejší 14mm na trhu</div></div>
+    <div class="item"><div class="item-name">Canon RF 14mm f/1.8L USM</div><div class="item-sub"><span>Canon R</span><span class="price">~45 000 Kč</span></div><div class="item-note">f/1.8 ultra-wide, hvězdné nebe, krajina při nízkém světle</div></div>
+    <div class="item"><div class="item-name">Nikon Z 20mm f/1.8 S <span class="badge b-blue">BEST</span></div><div class="item-sub"><span>Nikon Z</span><span class="price">~28 000 Kč</span></div><div class="item-note">Výborná korekce, kompaktní, krajina + astro + architektura</div></div>
+    <div class="item"><div class="item-name">Sony FE 20mm f/1.8 G</div><div class="item-sub"><span>Sony E</span><span class="price">~25 000 Kč</span></div><div class="item-note">Lehký, výborný pro krajinu, tichý AF</div></div>
+    <div class="item"><div class="item-name">Sigma 24mm f/1.4 Art <span class="badge b-green">VALUE</span></div><div class="item-sub"><span>Sony E / Canon EF / L</span><span class="price">~18 000 Kč</span></div><div class="item-note">Výborná cena, krajina při soumraku, hvězdné nebe</div></div>
+    <div class="item"><div class="item-name">Laowa 12mm f/2.8 Zero-D</div><div class="item-sub"><span>Více systémů</span><span class="price">~18 000 Kč</span></div><div class="item-note">Nulové zkreslení, architektura a interiéry, MF</div></div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header hdr-mf"><span class="dot d-mf"></span>Středoformát — pevná skla</div>
+  <div class="items">
+    <div class="item"><div class="item-name">Fujifilm GF 23mm f/4 R LM WR <span class="badge b-gold">TOP</span></div><div class="item-sub"><span>Fuji GFX</span><span class="price">~65 000 Kč</span></div><div class="item-note">18mm ekvivalent, extrémní ostrost od rohu do rohu</div></div>
+    <div class="item"><div class="item-name">Hasselblad XCD 21mm f/4 <span class="badge b-blue">BEST</span></div><div class="item-sub"><span>Hasselblad X</span><span class="price">~80 000 Kč</span></div><div class="item-note">17mm ekvivalent, ultra-wide pro MF</div></div>
+    <div class="item"><div class="item-name">Fujifilm GF 30mm f/3.5 R WR</div><div class="item-sub"><span>Fuji GFX</span><span class="price">~45 000 Kč</span></div><div class="item-note">24mm ekvivalent, kompaktní, architektura a krajina</div></div>
+    <div class="item"><div class="item-name">Phase One RSM 28mm f/4.5</div><div class="item-sub"><span>Phase One</span><span class="price">~110 000 Kč</span></div><div class="item-note">22mm ekvivalent, profesionální komerční krajina</div></div>
+    <div class="item"><div class="item-name">Hasselblad XCD 30mm f/3.5</div><div class="item-sub"><span>Hasselblad X</span><span class="price">~60 000 Kč</span></div><div class="item-note">24mm ekvivalent, cestovní krajina na X2D</div></div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ MAKRO -->
+<div id="makro" class="section">
+<div class="grid-2">
+<div class="card">
+  <div class="card-header hdr-ff"><span class="dot d-ff"></span>Full Frame — pevná skla</div>
+  <div class="items">
+    <div class="item"><div class="item-name">Canon RF 100mm f/2.8L Macro IS <span class="badge b-gold">TOP</span></div><div class="item-sub"><span>Canon R</span><span class="price">~35 000 Kč</span></div><div class="item-note">1.4x zvětšení (super macro), SA Control kruh pro tvar bokeh, IS</div></div>
+    <div class="item"><div class="item-name">Sony FE 90mm f/2.8 Macro G OSS <span class="badge b-blue">BEST</span></div><div class="item-sub"><span>Sony E</span><span class="price">~28 000 Kč</span></div><div class="item-note">OSS stabilizace, výborný AF, 1:1, doubles jako portrét</div></div>
+    <div class="item"><div class="item-name">Nikon Z MC 105mm f/2.8 VR S</div><div class="item-sub"><span>Nikon Z</span><span class="price">~25 000 Kč</span></div><div class="item-note">Silná VR stabilizace, tichý AF pro video makro</div></div>
+    <div class="item"><div class="item-name">Sigma 105mm f/2.8 Art Macro <span class="badge b-green">VALUE</span></div><div class="item-sub"><span>Více systémů</span><span class="price">~18 000 Kč</span></div><div class="item-note">Ostrý jako skalpel, nejlepší poměr cena/výkon</div></div>
+    <div class="item"><div class="item-name">Laowa 25mm f/2.8 Ultra Macro 5:1</div><div class="item-sub"><span>Více systémů</span><span class="price">~12 000 Kč</span></div><div class="item-note">Extrémní zvětšení 5:1, svět pod mikroskopem</div></div>
+    <div class="item"><div class="item-name">Laowa 100mm f/2.8 2:1 Ultra Macro APO</div><div class="item-sub"><span>Více systémů</span><span class="price">~16 000 Kč</span></div><div class="item-note">2:1 zvětšení, APO korekce, bez CA, extrémní detaily</div></div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header hdr-mf"><span class="dot d-mf"></span>Středoformát — pevná skla</div>
+  <div class="items">
+    <div class="item"><div class="item-name">Fujifilm GF 120mm f/4 R LM OIS WR Macro <span class="badge b-gold">TOP</span></div><div class="item-sub"><span>Fuji GFX</span><span class="price">~55 000 Kč</span></div><div class="item-note">0.5x zvětšení, OIS stabilizace, portréty + makro v jednom</div></div>
+    <div class="item"><div class="item-name">Hasselblad XCD 120mm f/3.5 Macro <span class="badge b-blue">BEST</span></div><div class="item-sub"><span>Hasselblad X</span><span class="price">~85 000 Kč</span></div><div class="item-note">1:2 zvětšení, absolutní optická čistota, 95mm ekvivalent</div></div>
+    <div class="item"><div class="item-name">Cambo Actus bellows system</div><div class="item-sub"><span>GFX / Hasselblad adaptér</span><span class="price">~40 000 Kč</span></div><div class="item-note">Měchový systém pro extrémní makro a tilt-shift na středoformátu</div></div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ REPORTÁŽ -->
+<div id="reportaz" class="section">
+<div class="grid-2">
+<div class="card">
+  <div class="card-header hdr-ff"><span class="dot d-ff"></span>Full Frame — pevná skla</div>
+  <div class="items">
+    <div class="item"><div class="item-name">Sony FE 35mm f/1.4 GM <span class="badge b-gold">TOP</span></div><div class="item-sub"><span>Sony E</span><span class="price">~42 000 Kč</span></div><div class="item-note">Klasický reportážní úhel, výjimečně lehký pro f/1.4, blesková AF</div></div>
+    <div class="item"><div class="item-name">Leica APO-Summicron-M 35mm f/2 <span class="badge b-red">LEGENDA</span></div><div class="item-sub"><span>Leica M</span><span class="price">~180 000 Kč</span></div><div class="item-note">Legenda pouliční fotografie, diskrétní, nesmrtelná APO kvalita</div></div>
+    <div class="item"><div class="item-name">Sony FE 24mm f/1.4 GM</div><div class="item-sub"><span>Sony E</span><span class="price">~35 000 Kč</span></div><div class="item-note">Wide reportáž, interiéry, street s kontextem</div></div>
+    <div class="item"><div class="item-name">Sony FE 50mm f/1.4 GM</div><div class="item-sub"><span>Sony E</span><span class="price">~38 000 Kč</span></div><div class="item-note">Klasický lidský úhel pohledu, event a dokument</div></div>
+    <div class="item"><div class="item-name">Sigma 35mm f/1.4 Art <span class="badge b-green">VALUE</span></div><div class="item-sub"><span>Sony E / Canon EF / L</span><span class="price">~15 000 Kč</span></div><div class="item-note">Nejlepší poměr cena/výkon pro reportáž</div></div>
+    <div class="item"><div class="item-name">Nikon Z 35mm f/1.8 S</div><div class="item-sub"><span>Nikon Z</span><span class="price">~18 000 Kč</span></div><div class="item-note">Kompaktní, tichý, skvělý pro každodenní dokumentaci</div></div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header hdr-mf"><span class="dot d-mf"></span>Středoformát — pevná skla</div>
+  <div class="items">
+    <div class="item"><div class="item-name">Fujifilm GF 45mm f/2.8 R WR <span class="badge b-gold">TOP</span></div><div class="item-sub"><span>Fuji GFX</span><span class="price">~40 000 Kč</span></div><div class="item-note">36mm ekvivalent, kompaktní, ideální pro dokument a cestování</div></div>
+    <div class="item"><div class="item-name">Fujifilm GF 35mm f/3.5 R WR <span class="badge b-blue">BEST</span></div><div class="item-sub"><span>Fuji GFX</span><span class="price">~35 000 Kč</span></div><div class="item-note">28mm ekvivalent, pancake design, nejdiskrétnější MF objektiv</div></div>
+    <div class="item"><div class="item-name">Hasselblad XCD 38V f/3.5</div><div class="item-sub"><span>Hasselblad X</span><span class="price">~55 000 Kč</span></div><div class="item-note">30mm ekvivalent, kompaktní wide pro X2D</div></div>
+    <div class="item"><div class="item-name">Leica S 35mm f/2.5 ASPH</div><div class="item-sub"><span>Leica S</span><span class="price">~220 000 Kč</span></div><div class="item-note">28mm ekvivalent, absolutní MF reportáž špička</div></div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ SPORT -->
+<div id="sport" class="section">
+<div class="grid-2">
+<div class="card">
+  <div class="card-header hdr-ff"><span class="dot d-ff"></span>Full Frame — pevná skla</div>
+  <div class="items">
+    <div class="item"><div class="item-name">Sony FE 400mm f/2.8 GM OSS <span class="badge b-gold">TOP</span></div><div class="item-sub"><span>Sony E</span><span class="price">~280 000 Kč</span></div><div class="item-note">Nejrychlejší 400mm, standard pro sport a wildlife pro</div></div>
+    <div class="item"><div class="item-name">Canon RF 400mm f/2.8L IS USM <span class="badge b-blue">BEST</span></div><div class="item-sub"><span>Canon R</span><span class="price">~290 000 Kč</span></div><div class="item-note">IS 5 stop, nejlepší stabilizace pro sport</div></div>
+    <div class="item"><div class="item-name">Nikon Z 400mm f/2.8 TC VR S</div><div class="item-sub"><span>Nikon Z</span><span class="price">~280 000 Kč</span></div><div class="item-note">Vestavěný 1.4x TC, nejlepší VR na trhu</div></div>
+    <div class="item"><div class="item-name">Sony FE 300mm f/2.8 GM OSS</div><div class="item-sub"><span>Sony E</span><span class="price">~175 000 Kč</span></div><div class="item-note">Lehký, rychlý AF, s 2x TC → 600mm f/5.6</div></div>
+    <div class="item"><div class="item-name">Sony FE 200mm f/2 GM OSS</div><div class="item-sub"><span>Sony E</span><span class="price">~220 000 Kč</span></div><div class="item-note">Extrémní bokeh, halové sporty, indoor wildlife</div></div>
+    <div class="item"><div class="item-name">Sigma 500mm f/4 Art <span class="badge b-green">VALUE</span></div><div class="item-sub"><span>Sony E / Canon EF</span><span class="price">~120 000 Kč</span></div><div class="item-note">Nejlepší poměr cena/výkon pro 500mm tele</div></div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header hdr-mf"><span class="dot d-mf"></span>Středoformát — pevná skla</div>
+  <div class="items">
+    <div class="item"><div class="item-name">Fujifilm GF 250mm f/4 R LM OIS WR <span class="badge b-gold">TOP</span></div><div class="item-sub"><span>Fuji GFX</span><span class="price">~70 000 Kč</span></div><div class="item-note">198mm ekvivalent, nejdelší GFX tele, wildlife</div></div>
+    <div class="item"><div class="item-name">Hasselblad XCD 135mm f/2.8</div><div class="item-sub"><span>Hasselblad X</span><span class="price">~90 000 Kč</span></div><div class="item-note">107mm ekv., nejrychlejší tele pro Hasselblad X</div></div>
+    <div class="item"><div class="item-note" style="color:#383838;font-style:italic;padding:4px 0;">Středoformát není primárně navržen pro sport — omezené tele možnosti a pomalejší AF jsou systémové omezení.</div></div>
+  </div>
+</div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════ VIDEO OPTIKA -->
+<div id="video" class="section">
+<p class="section-intro">Pouze pevná cine skla. Každá sada je barevně matchovaná — nutnost pro střih.</p>
+
+<div class="slabel">Cinema Prime sady — všechna dostupná ohniska</div>
+
+<div class="block-full">
+  <div class="card-header hdr-cine"><span class="dot d-cine"></span>ARRI Signature Prime &nbsp;·&nbsp; LPL / PL mount &nbsp;·&nbsp; T1.8 &nbsp;·&nbsp; ~800 000 Kč / ks <span class="badge b-gold">HOLLYWOOD #1</span></div>
+  <div class="items">
+    <div class="item">
+      <div class="item-note">Absolutní průmyslový standard. Minimální breathing, parfokální, anamorficky inspirovaný rendering. Dune, House of the Dragon, Oppenheimer, Gladiator II.</div>
+      <div class="item-focal">12mm · 15mm · 18mm · 21mm · 25mm · 29mm · 35mm · 40mm · 47mm · 58mm · 75mm · 95mm · 125mm · 150mm · 200mm · 280mm</div>
+    </div>
+  </div>
+</div>
+
+<div class="block-full">
+  <div class="card-header hdr-cine"><span class="dot d-cine"></span>Zeiss Supreme Prime &nbsp;·&nbsp; LPL / PL / EF &nbsp;·&nbsp; T1.5 &nbsp;·&nbsp; ~400 000 Kč / ks <span class="badge b-blue">NETFLIX / AMAZON</span></div>
+  <div class="items">
+    <div class="item">
+      <div class="item-note">Netflix / Amazon / Apple standard. Výjimečná barevná konzistence napříč celou sadou, de-clicked apertura. Dostupná také Radiance edice s filmovými flare efekty.</div>
+      <div class="item-focal">15mm · 18mm · 21mm · 25mm · 29mm · 35mm · 50mm · 65mm · 85mm · 100mm · 135mm · 150mm · 200mm</div>
+    </div>
+  </div>
+</div>
+
+<div class="block-full">
+  <div class="card-header hdr-cine"><span class="dot d-cine"></span>Cooke S7/i Full Frame Plus &nbsp;·&nbsp; PL mount &nbsp;·&nbsp; T2.0 &nbsp;·&nbsp; ~600 000 Kč / ks</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-note">Ikonický "Cooke Look" — organické, teplé, filmové podání s charakteristickým bokeh. i/Technology metadata embedding. Oblíbené v reklamní a módní kinematografii.</div>
+      <div class="item-focal">18mm · 25mm · 32mm · 40mm · 50mm · 75mm · 100mm · 135mm · 152mm</div>
+    </div>
+  </div>
+</div>
+
+<div class="block-full">
+  <div class="card-header hdr-cine"><span class="dot d-cine"></span>Sigma Cine FF High Speed Prime &nbsp;·&nbsp; PL / EF / Sony E &nbsp;·&nbsp; T1.5 &nbsp;·&nbsp; ~60–90 000 Kč / ks <span class="badge b-green">INDIE STANDARD</span></div>
+  <div class="items">
+    <div class="item">
+      <div class="item-note">Nejlepší dostupné cine prime pro indie a komerční produkce. Parfokální, minimální breathing, barevně matchované. Nejoblíbenější dostupná cine sada pro nezávislé filmaře.</div>
+      <div class="item-focal">14mm · 20mm · 24mm · 35mm · 40mm · 50mm · 85mm · 105mm · 135mm</div>
+    </div>
+  </div>
+</div>
+
+<div class="block-full">
+  <div class="card-header hdr-cine"><span class="dot d-cine"></span>Atlas Orion Anamorphic 2x &nbsp;·&nbsp; PL / EF / Sony E &nbsp;·&nbsp; T2.0 &nbsp;·&nbsp; ~120 000 Kč / ks</div>
+  <div class="items">
+    <div class="item">
+      <div class="item-note">Anamorfický 2x squeeze, oválné bokeh, horizontální flare, filmový look. Ideální pro music video, reklamu a indie film hledající kinetický obraz.</div>
+      <div class="item-focal">32mm · 40mm · 50mm · 65mm · 80mm · 100mm</div>
+    </div>
+  </div>
+</div>
+
+<div class="separator"></div>
+<div class="slabel">Hybridní pevná skla pro video (Full Frame)</div>
+
+<div class="grid-2">
+<div class="card">
+  <div class="card-header hdr-vid"><span class="dot d-vid"></span>Doporučená pevná skla</div>
+  <div class="items">
+    <div class="item"><div class="item-name">Sony FE 85mm f/1.4 GM II <span class="badge b-gold">TOP</span></div><div class="item-sub"><span>Sony E</span><span class="price">~55 000 Kč</span></div><div class="item-note">Breath control, tichý liner AF motor, ideální pro interview</div></div>
+    <div class="item"><div class="item-name">Sony FE 24mm f/1.4 GM</div><div class="item-sub"><span>Sony E</span><span class="price">~35 000 Kč</span></div><div class="item-note">Run-and-gun standard, malý, bez vignettingu</div></div>
+    <div class="item"><div class="item-name">Voigtländer 35mm f/1.2 Nokton <span class="badge b-blue">CHARAKTER</span></div><div class="item-sub"><span>Sony E / Leica M</span><span class="price">~22 000 Kč</span></div><div class="item-note">Filmový swirly rendering, MF, oblíbený pro cinematic look</div></div>
+    <div class="item"><div class="item-name">Canon RF 35mm f/1.8 IS Macro STM <span class="badge b-green">VALUE</span></div><div class="item-sub"><span>Canon R</span><span class="price">~14 000 Kč</span></div><div class="item-note">IS, kompaktní, tichý STM motor</div></div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header hdr-vid"><span class="dot d-vid"></span>Klíčové video parametry</div>
+  <div class="items">
+    <div class="item"><div class="item-name">Focus breathing</div><div class="item-note">Při ostření se nesmí měnit zorný úhel — kritické pro focus pull</div></div>
+    <div class="item"><div class="item-name">Parfokální sada</div><div class="item-note">Zachová ostrost při změně ohniska — nutné u cine sad</div></div>
+    <div class="item"><div class="item-name">De-clicked aperture</div><div class="item-note">Plynulá změna expozice bez cvaknutí — povinné pro video</div></div>
+    <div class="item"><div class="item-name">T-stop (ne f-stop)</div><div class="item-note">Skutečná propustnost světla — přesná expozice napříč sadou</div></div>
+    <div class="item"><div class="item-name">Barevná konzistence sady</div><div class="item-note">Všechny objektivy musí mít stejný color rendition — nutné pro střih</div></div>
+  </div>
+</div>
+</div>
+
+<div class="note-box">
+  Pro profesionální video produkce se cine objektivy vždy půjčují přes rental houses (Praha: ARRI Rental CZ, Filmservice, CineRent). Nákup celé sady je relevantní jen pro zavedená studia. <strong>Sigma Cine</strong> je nejrealističtější vstupní bod pro vlastní sadu.
+</div>
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
